@@ -1,6 +1,6 @@
 {
   "name": "stepwgn-fuel-tracker",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Honda Stepwgn 入油管家 Android APK & PC PWA 套件",
   "scripts": {
     "sync": "npx cap sync android"

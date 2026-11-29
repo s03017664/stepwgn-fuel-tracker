@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stepwgn-fuel-v1.0.3';
+const CACHE_NAME = 'stepwgn-fuel-v1.1.0';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
