@@ -23,6 +23,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Lock Fixed Signing Keystore (Enables Overwrite Upgrades Without Uninstalling)
+        run: |
+          mkdir -p ~/.android
+          cp signing/stepwgn.keystore ~/.android/debug.keystore
+
       - name: Install Capacitor & Add Android Platform
         run: |
           npm install
@@ -35,9 +40,9 @@ jobs:
 
       - name: Set Auto-Incrementing versionCode & Version Name
         run: |
-          BUILD_NUM=${{ github.run_number }}
+          BUILD_NUM=$((100 + ${{ github.run_number }}))
           sed -i "s/versionCode 1/versionCode ${BUILD_NUM}/g" android/app/build.gradle
-          sed -i 's/versionName "1.0"/versionName "1.0.3"/g' android/app/build.gradle
+          sed -i 's/versionName "1.0"/versionName "1.1.0"/g' android/app/build.gradle
 
       - name: Build Android APK
         run: |
@@ -48,5 +53,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Stepwgn-Fuel-Tracker-v1.0.3-APK
+          name: Stepwgn-Fuel-Tracker-v1.1.0-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
